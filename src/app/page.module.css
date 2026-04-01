@@ -1,0 +1,66 @@
+.intro {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 3.5rem auto;
+  animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  position: relative;
+  z-index: 10;
+}
+
+.uploadSection {
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 2.5rem;
+  animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
+  position: relative;
+}
+
+/* Add a subtle highlight to the top edge of the panel */
+.uploadSection::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
+  border-radius: 20px 20px 0 0;
+}
+
+.errorAlert {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem;
+  margin-top: 2rem;
+  background-color: rgba(239, 68, 68, 0.1);
+  color: var(--danger);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: var(--radius-md);
+  font-weight: 500;
+  animation: slideIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 6px rgba(239, 68, 68, 0.05);
+}
+
+.resultsSection {
+  margin-top: 5rem;
+  animation: fadeIn 0.8s ease;
+  max-width: 1000px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(30px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
